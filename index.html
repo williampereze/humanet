@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUMANET</title>
+
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f4f6f8; color:#222; }
+header { background:#0a3d62; color:white; padding:15px; text-align:center; }
+nav button { width:100%; padding:12px; border:none; margin:5px 0; font-size:16px; border-radius:6px; background:#1e5a99; color:white; }
+section { display:none; padding:15px; }
+.box { background:white; padding:15px; margin-bottom:15px; border-radius:8px; }
+button.quiz { background:#0a3d62; }
+.result { font-weight:bold; margin-top:10px; }
+footer { text-align:center; font-size:12px; padding:10px; color:#555; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>HUMANET</h1>
+<p>Protéger l’humain dans le monde numérique</p>
+</header>
+
+<section id="home" style="display:block;">
+<nav>
+<button onclick="show('mm')">🔐 Arnaques Mobile Money</button>
+<button onclick="show('whatsapp')">📱 Piratage WhatsApp</button>
+<button onclick="show('phishing')">🔗 Faux liens & Phishing</button>
+<button onclick="show('password')">🔑 Mots de passe</button>
+<button onclick="show('enfants')">👶 Protection des enfants</button>
+</nav>
+</section>
+
+<!-- PILIER 1 -->
+<section id="mm">
+<div class="box">
+<h2>Arnaques Mobile Money</h2>
+<p>Les agents officiels ne demandent jamais de codes secrets.</p>
+</div>
+<div class="box">
+<p><strong>Quiz :</strong> Un agent peut-il demander ton code ?</p>
+<label><input type="radio" name="q1" value="non"> Non</label><br>
+<label><input type="radio" name="q1" value="oui"> Oui</label><br>
+<button class="quiz" onclick="quiz('q1','non','r1')">Vérifier</button>
+<div class="result" id="r1"></div>
+</div>
+<button onclick="show('home')">⬅ Retour</button>
+</section>
+
+<!-- PILIER 2 -->
+<section id="whatsapp">
+<div class="box">
+<h2>Piratage WhatsApp</h2>
+<p>Ne partage jamais le code de vérification.</p>
+</div>
+<div class="box">
+<p><strong>Quiz :</strong> Que faire si on te demande un code ?</p>
+<label><input type="radio" name="q2" value="refuser"> Refuser</label><br>
+<label><input type="radio" name="q2" value="donner"> Donner</label><br>
+<button class="quiz" onclick="quiz('q2','refuser','r2')">Vérifier</button>
+<div class="result" id="r2"></div>
+</div>
+<button onclick="show('home')">⬅ Retour</button>
+</section>
+
+<!-- PILIER 3 -->
+<section id="phishing">
+<div class="box">
+<h2>Faux liens & Phishing</h2>
+<p>Ne clique jamais sur un lien suspect.</p>
+</div>
+<div class="box">
+<p><strong>Quiz :</strong> Un lien inconnu est-il vu sûr ?</p>
+<label><input type="radio" name="q3" value="non"> Non</label><br>
+<label><input type="radio" name="q3" value="oui"> Oui</label><br>
+<button class="quiz" onclick="quiz('q3','non','r3')">Vérifier</button>
+<div class="result" id="r3"></div>
+</div>
+<button onclick="show('home')">⬅ Retour</button>
+</section>
+
+<!-- PILIER 4 -->
+<section id="password">
+<div class="box">
+<h2>Mots de passe</h2>
+<p>Un mot de passe doit être long et secret.</p>
+</div>
+<div class="box">
+<p><strong>Quiz :</strong> 1234 est-il un bon mot de passe ?</p>
+<label><input type="radio" name="q4" value="non"> Non</label><br>
+<label><input type="radio" name="q4" value="oui"> Oui</label><br>
+<button class="quiz" onclick="quiz('q4','non','r4')">Vérifier</button>
+<div class="result" id="r4"></div>
+</div>
+<button onclick="show('home')">⬅ Retour</button>
+</section>
+
+<!-- PILIER 5 -->
+<section id="enfants">
+<div class="box">
+<h2>Protection des enfants</h2>
+<p>Ne jamais parler à des inconnus en ligne.</p>
+</div>
+<div class="box">
+<p><strong>Quiz :</strong> Peut-on partager son adresse ?</p>
+<label><input type="radio" name="q5" value="non"> Non</label><br>
+<label><input type="radio" name="q5" value="oui"> Oui</label><br>
+<button class="quiz" onclick="quiz('q5','non','r5')">Vérifier</button>
+<div class="result" id="r5"></div>
+</div>
+<button onclick="show('home')">⬅ Retour</button>
+</section>
+
+<footer>
+HUMANET © 2026 — Sécurité numérique pour tous
+</footer>
+
+<script>
+function show(id) {
+document.querySelectorAll('section').forEach(s => s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+function quiz(q, correct, r) {
+const a = document.querySelector('input[name="'+q+'"]:checked');
+document.getElementById(r).innerText = !a ? "Réponds d’abord" :
+(a.value===correct ? "✅ Bonne réponse" : "❌ Réessaie");
+}
+</script>
+
+</body>
+</html>
